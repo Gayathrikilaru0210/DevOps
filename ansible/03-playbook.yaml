@@ -1,6 +1,6 @@
 - name: "Play1 ping the server"
   hosts: local
-  connections: local
+  connection: local
   tasks:
   - name: "play 1 task 1"
     debug: 
