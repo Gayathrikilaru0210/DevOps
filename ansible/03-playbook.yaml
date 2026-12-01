@@ -1,9 +1,10 @@
 - name: "Play1 ping the server"
   hosts: local
   connection: local
-  tasks:
-  - name: "play 1 task 1"
+  tasks: 
+  - name: "play 1 task 1" #task can have only one module no two like debug and ping inside one task name
     debug: 
       msg: "just verifying whether the global vars are accessible {{course}}"
+  - name: "play 1 task 2"
     ping:
 
