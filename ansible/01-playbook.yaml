@@ -1,6 +1,6 @@
 - name: ping
-  hosts: localhost
-  connection: localhost
+  hosts: local
+  connection: local
   vars:
     course: Devops
   tasks: 
