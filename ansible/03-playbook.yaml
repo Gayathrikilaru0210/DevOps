@@ -1,0 +1,9 @@
+- name: "Play1 ping the server"
+  hosts: local
+  connections: local
+  tasks:
+  - name: "play 1 task 1"
+    debug: 
+      msg: "just verifying whether the global vars are accessible {{course}}"
+    ping:
+
