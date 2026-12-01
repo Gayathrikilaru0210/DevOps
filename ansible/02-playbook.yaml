@@ -1,0 +1,13 @@
+- name: ping
+  hosts: frontend
+  vars:
+    course: Devops
+  tasks: 
+  - name: task1
+    debug:
+      msg: "hi debug and msg argument is used to print the text in the command and {{ course }} is the varibale from vars"
+  - name: task2
+    debug:
+      msg: "Hi this is task2 inside play1"
+
+  
