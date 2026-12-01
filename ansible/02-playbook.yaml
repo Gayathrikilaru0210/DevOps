@@ -1,5 +1,6 @@
 - name: ping
   hosts: frontend
+  become: Yes #providing the sudo access
   vars:
     course: Devops
   tasks: 
