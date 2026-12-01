@@ -1,5 +1,5 @@
 - name: "nginx install and start"
-  host: frontend
+  hosts: frontend
   task:
   - name: "install nginx"
     ansible.builtin.package:
