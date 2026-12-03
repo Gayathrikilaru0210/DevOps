@@ -2,11 +2,10 @@
   hosts: local
   connection: local
   vars: 
-    instances: ['common','mongodb','mysql','rabbitmq','radis']
+    #instances: ['common','mongodb','mysql','rabbitmq','radis']
     requiredAction: create
     commonName: roboshop
-    vars:
-      security_groups:
+    security_groups:
         common:
           proto: tcp
           port: 22
@@ -31,6 +30,7 @@
           proto: tcp
           port: 6379
           cidr: 0.0.0.0/0
+      
   tasks: 
   - name: "Get ip"
     ansible.builtin.uri:
