@@ -6,17 +6,17 @@
     requiredAction: create
     commonName: roboshop
   tasks: 
-  - name: "Create EC2 instances"
+  - name: "Create security groups"
     amazon.aws.ec2_security_group:
       name: "{{commonName}}-{{item}}"
       description: "security group for {{commonName}}-{{item}}"
       vpc_id: vpc-0e1e969c9fdaa4723 
       rules: 
-        proto: tcp
-        ports:
-          - 80
-        cidr_ip: 0.0.0.0/0
-        rule_desc: allow all on port 
+        - proto: tcp
+          ports:
+            - 80
+          cidr_ip: 0.0.0.0/0
+          rule_desc: allow all on port 
       region: us-east-1
     loop: "{{instances}}"
     when:  requiredAction == 'create'
