@@ -21,7 +21,9 @@
     loop: "{{instances}}"
     when:  requiredAction == 'create'
     register: sg_output
-
+  - name: "print the scurity group output"
+    debug:
+      msg: "{{sg_output}}"
 
 - name: "create EC2 instances"
   hosts: local
@@ -45,6 +47,9 @@
     loop: "{{instances}}"
     when:  requiredAction == 'create'
     register: ec2_output
+  - name: "print the scurity group output"
+    debug:
+      msg: "{{ec2_output}}"
 
 
 
