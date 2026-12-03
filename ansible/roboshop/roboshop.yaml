@@ -1,5 +1,7 @@
 - name: Get public IP
-  uri:
+  hosts: local
+  connection: local
+  ansible.builtin.uri:
     url: https://checkip.amazonaws.com
     return_content: true
   register: myip
