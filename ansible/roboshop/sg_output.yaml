@@ -1,0 +1,382 @@
+"results": [
+            {
+                "ansible_loop_var": "item",
+                "changed": false,
+                "description": "common security group that allows ssh port 22 to the instance",
+                "failed": false,
+                "group_id": "sg-0989618a748587709",
+                "group_name": "roboshop-common",
+                "invocation": {
+                    "module_args": {
+                        "access_key": null,
+                        "aws_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+                        "aws_config": null,
+                        "debug_botocore_endpoint_logs": false,
+                        "description": "security group for roboshop-common",
+                        "endpoint_url": null,
+                        "group_id": null,
+                        "name": "roboshop-common",
+                        "profile": null,
+                        "purge_rules": true,
+                        "purge_rules_egress": true,
+                        "purge_tags": true,
+                        "region": "us-east-1",
+                        "rules": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "ports": [
+                                    80
+                                ],
+                                "proto": "tcp",
+                                "rule_desc": "allow all on port"
+                            }
+                        ],
+                        "rules_egress": null,
+                        "secret_key": null,
+                        "session_token": null,
+                        "state": "present",
+                        "tags": null,
+                        "validate_certs": true,
+                        "vpc_id": "vpc-0e1e969c9fdaa4723"
+                    }
+                },
+                "ip_permissions": [
+                    {
+                        "from_port": 80,
+                        "ip_protocol": "tcp",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "description": "allow all on port"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "to_port": 80,
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "ip_permissions_egress": [
+                    {
+                        "ip_protocol": "-1",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "item": "common",
+                "owner_id": "494792642687",
+                "security_group_arn": "arn:aws:ec2:us-east-1:494792642687:security-group/sg-0989618a748587709",
+                "tags": {},
+                "vpc_id": "vpc-0e1e969c9fdaa4723"
+            },
+            {
+                "ansible_loop_var": "item",
+                "changed": false,
+                "description": "security group for roboshop-mongodb",
+                "failed": false,
+                "group_id": "sg-07b26ea93c43137ed",
+                "group_name": "roboshop-mongodb",
+                "invocation": {
+                    "module_args": {
+                        "access_key": null,
+                        "aws_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+                        "aws_config": null,
+                        "debug_botocore_endpoint_logs": false,
+                        "description": "security group for roboshop-mongodb",
+                        "endpoint_url": null,
+                        "group_id": null,
+                        "name": "roboshop-mongodb",
+                        "profile": null,
+                        "purge_rules": true,
+                        "purge_rules_egress": true,
+                        "purge_tags": true,
+                        "region": "us-east-1",
+                        "rules": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "ports": [
+                                    80
+                                ],
+                                "proto": "tcp",
+                                "rule_desc": "allow all on port"
+                            }
+                        ],
+                        "rules_egress": null,
+                        "secret_key": null,
+                        "session_token": null,
+                        "state": "present",
+                        "tags": null,
+                        "validate_certs": true,
+                        "vpc_id": "vpc-0e1e969c9fdaa4723"
+                    }
+                },
+                "ip_permissions": [
+                    {
+                        "from_port": 80,
+                        "ip_protocol": "tcp",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "description": "allow all on port"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "to_port": 80,
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "ip_permissions_egress": [
+                    {
+                        "ip_protocol": "-1",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "item": "mongodb",
+                "owner_id": "494792642687",
+                "security_group_arn": "arn:aws:ec2:us-east-1:494792642687:security-group/sg-07b26ea93c43137ed",
+                "tags": {},
+                "vpc_id": "vpc-0e1e969c9fdaa4723"
+            },
+            {
+                "ansible_loop_var": "item",
+                "changed": false,
+                "description": "security group for roboshop-mysql",
+                "failed": false,
+                "group_id": "sg-0a9acf1fe0a2f5c9a",
+                "group_name": "roboshop-mysql",
+                "invocation": {
+                    "module_args": {
+                        "access_key": null,
+                        "aws_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+                        "aws_config": null,
+                        "debug_botocore_endpoint_logs": false,
+                        "description": "security group for roboshop-mysql",
+                        "endpoint_url": null,
+                        "group_id": null,
+                        "name": "roboshop-mysql",
+                        "profile": null,
+                        "purge_rules": true,
+                        "purge_rules_egress": true,
+                        "purge_tags": true,
+                        "region": "us-east-1",
+                        "rules": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "ports": [
+                                    80
+                                ],
+                                "proto": "tcp",
+                                "rule_desc": "allow all on port"
+                            }
+                        ],
+                        "rules_egress": null,
+                        "secret_key": null,
+                        "session_token": null,
+                        "state": "present",
+                        "tags": null,
+                        "validate_certs": true,
+                        "vpc_id": "vpc-0e1e969c9fdaa4723"
+                    }
+                },
+                "ip_permissions": [
+                    {
+                        "from_port": 80,
+                        "ip_protocol": "tcp",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "description": "allow all on port"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "to_port": 80,
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "ip_permissions_egress": [
+                    {
+                        "ip_protocol": "-1",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "item": "mysql",
+                "owner_id": "494792642687",
+                "security_group_arn": "arn:aws:ec2:us-east-1:494792642687:security-group/sg-0a9acf1fe0a2f5c9a",
+                "tags": {},
+                "vpc_id": "vpc-0e1e969c9fdaa4723"
+            },
+            {
+                "ansible_loop_var": "item",
+                "changed": false,
+                "description": "security group for roboshop-rabbitmq",
+                "failed": false,
+                "group_id": "sg-0ebf4bcac62eb126b",
+                "group_name": "roboshop-rabbitmq",
+                "invocation": {
+                    "module_args": {
+                        "access_key": null,
+                        "aws_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+                        "aws_config": null,
+                        "debug_botocore_endpoint_logs": false,
+                        "description": "security group for roboshop-rabbitmq",
+                        "endpoint_url": null,
+                        "group_id": null,
+                        "name": "roboshop-rabbitmq",
+                        "profile": null,
+                        "purge_rules": true,
+                        "purge_rules_egress": true,
+                        "purge_tags": true,
+                        "region": "us-east-1",
+                        "rules": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "ports": [
+                                    80
+                                ],
+                                "proto": "tcp",
+                                "rule_desc": "allow all on port"
+                            }
+                        ],
+                        "rules_egress": null,
+                        "secret_key": null,
+                        "session_token": null,
+                        "state": "present",
+                        "tags": null,
+                        "validate_certs": true,
+                        "vpc_id": "vpc-0e1e969c9fdaa4723"
+                    }
+                },
+                "ip_permissions": [
+                    {
+                        "from_port": 80,
+                        "ip_protocol": "tcp",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "description": "allow all on port"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "to_port": 80,
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "ip_permissions_egress": [
+                    {
+                        "ip_protocol": "-1",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "item": "rabbitmq",
+                "owner_id": "494792642687",
+                "security_group_arn": "arn:aws:ec2:us-east-1:494792642687:security-group/sg-0ebf4bcac62eb126b",
+                "tags": {},
+                "vpc_id": "vpc-0e1e969c9fdaa4723"
+            },
+            {
+                "ansible_loop_var": "item",
+                "changed": false,
+                "description": "security group for roboshop-radis",
+                "failed": false,
+                "group_id": "sg-06fb78834b80708b5",
+                "group_name": "roboshop-radis",
+                "invocation": {
+                    "module_args": {
+                        "access_key": null,
+                        "aws_ca_bundle": "/etc/pki/tls/certs/ca-bundle.crt",
+                        "aws_config": null,
+                        "debug_botocore_endpoint_logs": false,
+                        "description": "security group for roboshop-radis",
+                        "endpoint_url": null,
+                        "group_id": null,
+                        "name": "roboshop-radis",
+                        "profile": null,
+                        "purge_rules": true,
+                        "purge_rules_egress": true,
+                        "purge_tags": true,
+                        "region": "us-east-1",
+                        "rules": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "ports": [
+                                    80
+                                ],
+                                "proto": "tcp",
+                                "rule_desc": "allow all on port"
+                            }
+                        ],
+                        "rules_egress": null,
+                        "secret_key": null,
+                        "session_token": null,
+                        "state": "present",
+                        "tags": null,
+                        "validate_certs": true,
+                        "vpc_id": "vpc-0e1e969c9fdaa4723"
+                    }
+                },
+                "ip_permissions": [
+                    {
+                        "from_port": 80,
+                        "ip_protocol": "tcp",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0",
+                                "description": "allow all on port"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "to_port": 80,
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "ip_permissions_egress": [
+                    {
+                        "ip_protocol": "-1",
+                        "ip_ranges": [
+                            {
+                                "cidr_ip": "0.0.0.0/0"
+                            }
+                        ],
+                        "ipv6_ranges": [],
+                        "prefix_list_ids": [],
+                        "user_id_group_pairs": []
+                    }
+                ],
+                "item": "radis",
+                "owner_id": "494792642687",
+                "security_group_arn": "arn:aws:ec2:us-east-1:494792642687:security-group/sg-06fb78834b80708b5",
+                "tags": {},
+                "vpc_id": "vpc-0e1e969c9fdaa4723"
+            }
+        ]

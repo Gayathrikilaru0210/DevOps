@@ -47,10 +47,30 @@
     loop: "{{instances}}"
     when:  requiredAction == 'create'
     register: ec2_output
-  - name: "print the scurity group output"
+  - name: "print the ec2 output"
     debug:
       msg: "{{ec2_output}}"
 
+- name: "Delete EC2 instances"
+  hosts: local
+  connection: local
+  vars: 
+    instances: ['mongodb','mysql','rabbitmq']
+    requiredAction: Delete
+    commonName: roboshop
+    ami_id: ami-0055977a6e828a4f4
+  tasks: 
+  - name: "Delete EC2 instances"
+    amazon.aws.ec2_instance:
+      state: absent
+    filters:
+      instance-state-name: running
+    loop: "{{instances}}"
+    when:  requiredAction == 'Delete'
+    register: ec2_output
+  - name: "print the ec2 deleted output"
+    debug:
+      msg: "{{ec2_output}}"
 
 
 
