@@ -1,3 +1,8 @@
+- name: Get public IP
+  uri:
+    url: https://checkip.amazonaws.com
+    return_content: true
+  register: myip
 - name: "create security_groups for the instances"
   hosts: local
   connection: local
