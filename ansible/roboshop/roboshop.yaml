@@ -27,7 +27,7 @@
   hosts: local
   connection: local
   vars: 
-    instances: ['mongodb','mysql','rabbitmq','radis']
+    instances: ['mongodb','mysql','rabbitmq']
     requiredAction: create
     commonName: roboshop
     ami_id: ami-0055977a6e828a4f4
