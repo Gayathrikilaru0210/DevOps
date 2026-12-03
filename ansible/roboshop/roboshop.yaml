@@ -5,33 +5,57 @@
     instances: ['common','mongodb','mysql','rabbitmq','radis']
     requiredAction: create
     commonName: roboshop
+    vars:
+      security_groups:
+        common:
+          proto: tcp
+          port: 22
+          cidr: "{{ myip.content | trim }}/32"
+
+        mongodb:
+          proto: tcp
+          port: 27017
+          cidr: 0.0.0.0/0
+
+        mysql:
+          proto: tcp
+          port: 3306
+          cidr: 0.0.0.0/0
+
+        rabbitmq:
+          proto: tcp
+          port: 5672
+          cidr: 0.0.0.0/0
+
+        redis:
+          proto: tcp
+          port: 6379
+          cidr: 0.0.0.0/0
   tasks: 
   - name: "Get ip"
     ansible.builtin.uri:
       url: https://checkip.amazonaws.com
       return_content: true
     register: myip
-    
-  - name: "Create security groups"
+
+  - name: Create security groups
     amazon.aws.ec2_security_group:
-      name: "{{commonName}}-{{item}}"
-      description: "security group for {{commonName}}-{{item}}"
-      vpc_id: vpc-0e1e969c9fdaa4723 
-      rules: 
-        - proto: tcp
-          ports:
-            - 80
-          cidr_ip: 0.0.0.0/0
-          rule_desc: allow all on port 
-        - proto: ssh
-          ports:
-            - 22
-          cidr_ip: "{{ myip.content | trim }}/32"
-          rule_desc: allow all on port 
+      name: "{{ commonName }}-{{ item.key }}"
+      description: "Security group for {{ commonName }}-{{ item.key }}"
+      vpc_id: vpc-0e1e969c9fdaa4723
       region: us-east-1
-    loop: "{{instances}}"
-    when:  requiredAction == 'create'
+
+      rules:
+        - proto: "{{ item.value.proto }}"
+          ports:
+            - "{{ item.value.port }}"
+          cidr_ip: "{{ item.value.cidr }}"
+          rule_desc: "Allow {{ item.key }} traffic"
+
+    loop: "{{ security_groups | dict2items }}"
+    when: requiredAction == 'create'
     register: sg_output
+    
   - name: "print the scurity group output"
     debug:
       msg: "{{sg_output}}"
