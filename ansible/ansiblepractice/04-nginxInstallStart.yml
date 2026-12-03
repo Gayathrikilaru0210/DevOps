@@ -11,5 +11,9 @@
       name: nginx
       state: started
       enabled: yes
+      register: output
+  - name: "print the output"
+    debug:
+      msg: "{{output}}"
       
 
