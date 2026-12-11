@@ -26,3 +26,8 @@ variable "ec2_tags"{
     }
 
 }
+variable "from_port"{
+    type = number
+    default = 0
+    description = "from port"
+}
