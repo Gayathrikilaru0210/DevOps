@@ -59,4 +59,3 @@ resource "aws_security_group" "roboshop_common_sg" {
 }
 
 
-
