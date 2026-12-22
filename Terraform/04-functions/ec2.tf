@@ -66,7 +66,7 @@ resource "aws_security_group" "roboshop_common_sg" {
   
       var.common_tags,
       {
-    Name = "${var.project}-${var.environment}-common}"
+    Name = "${var.project}-${var.environment}-common"
   }
   )
 }

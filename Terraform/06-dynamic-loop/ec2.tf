@@ -31,7 +31,7 @@ resource "aws_security_group" "roboshop_sg" {
     content { 
       from_port        = ingress.value.port
       to_port          = ingress.value.port
-      protocol         = ingress.key
+      protocol         = "tcp"
       cidr_blocks      = ingress.value.cidr_block
     }
      
@@ -59,7 +59,7 @@ resource "aws_security_group" "roboshop_common_sg" {
     content { 
       from_port        = ingress.value.port
       to_port          = ingress.value.port
-      protocol         = ingress.key
+      protocol         = "tcp"
       cidr_blocks      = ingress.value.cidr_block
     }
      
@@ -75,7 +75,7 @@ resource "aws_security_group" "roboshop_common_sg" {
   
       var.common_tags,
       {
-    Name = "${var.project}-${var.environment}-common}"
+    Name = "${var.project}-${var.environment}-common"
   }
   )
 }
