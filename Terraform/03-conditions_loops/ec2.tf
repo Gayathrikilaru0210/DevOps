@@ -2,7 +2,7 @@ resource "aws_instance" "roboshop_web" {
   count = length(var.instances)
   # instance_type = var.environment=="dev"? "t3.micro":"t3.medium"
   instance_type = var.instance_type
-  ami = "ami-0055977a6e828a4f4"
+  ami = var.ami_id
   vpc_security_group_ids = [
     aws_security_group.roboshop_common_sg.id,
     aws_security_group.roboshop_sg[count.index].id
