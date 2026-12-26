@@ -8,14 +8,7 @@ resource "aws_instance" "roboshop_web" {
     aws_security_group.roboshop_common_sg.id,#(securitgroup.id)
     aws_security_group.roboshop_sg[each.key].id #count.index(index is a special variable)
     ]
-  tags = merge ( #function merge overrides the common keys with latest value /or add new key
-  
-      var.common_tags,
-    {
-      Name = "${var.project}-${var.environment}-${each.key}"
-  
-    }
-  )
+  tags = local.ec2_tags
      
 }
 
@@ -43,14 +36,11 @@ resource "aws_security_group" "roboshop_sg" {
       cidr_blocks      = ["0.0.0.0/0"]
   
     }  
-  tags = merge ( #function merge overrides the common keys with latest value /or add new key
-  
-      var.common_tags, {
-    Name = "${var.project}-${var.environment}-${each.key}"
-  }
-  )
+  tags = local.ec2_tags
   lifecycle {
-    create_before_destroy = true
+    create_before_destroy =true
+    # create_before_destroy = local.create_before_destroy # can't use locals or variables aor expressions here
+
     }
 }
 resource "aws_security_group" "roboshop_common_sg" {
@@ -74,13 +64,7 @@ resource "aws_security_group" "roboshop_common_sg" {
       cidr_blocks      = ["0.0.0.0/0"]
   
     }  
-  tags = merge ( #function merge overrides the common keys with latest value /or add new key
-  
-      var.common_tags,
-      {
-    Name = "${var.project}-${var.environment}-common"
-  }
-  )
+  tags = local.ec2_tags
 #   using lifecycle to control the sg deletion before creating and assigning to the instance
     lifecycle {
     create_before_destroy = true
